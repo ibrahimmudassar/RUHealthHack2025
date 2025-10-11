@@ -32,6 +32,8 @@ import {
   DropdownMenu,
   DropdownItem,
 } from "@heroui/react";
+import { HospitalFAQ } from "./components/frequentlyaskedquestions";
+import { HospitalFloorMap } from "./components/hospitalfloormap";
 
 export default function App() {
   const { searchInDocuments, uploadedDocuments } = useData();
@@ -213,7 +215,7 @@ export default function App() {
               </div>
             }
           >
-            <HomePage />
+            <HomePage onNavigate={(tab) => setActiveTab(tab)} />
           </Tab>
 
           <Tab
@@ -338,10 +340,32 @@ export default function App() {
           >
             <DataManagement />
           </Tab>
+
+          <Tab
+            key="faq"
+            title={
+              <div className="flex items-center gap-2">
+                <Icon icon="lucide:help-circle" />
+                <span>FAQ</span>
+              </div>
+            }
+          >
+            <HospitalFAQ />
+          </Tab>
+
+          <Tab
+            key="floormap"
+            title={
+              <div className="flex items-center gap-2">
+                <Icon icon="lucide:map" />
+                <span>Floor Map</span>
+              </div>
+            }
+          >
+            <HospitalFloorMap />
+          </Tab>
         </Tabs>
       </main>
-
-      {/* <RAGSettings isOpen={isRAGSettingsOpen} onClose={onRAGSettingsOpenChange} /> */}
 
       <footer className="bg-content1 mt-12 py-6 border-t border-divider">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
