@@ -1,18 +1,23 @@
+"use client";
+
 import { title } from "@/components/primitives";
 import { Button } from "@heroui/button";
 import { Card, CardHeader, CardBody, CardFooter } from "@heroui/card";
 import { Image } from "@heroui/image";
-import { useRouter } from "next/navigation";
+import { Link } from "@heroui/link";
 
 export default function SignInPage() {
-  const router = useRouter();
-
-
   return (
     <div className="gap-6">
       <h1 className={title()}>Sign In</h1>
       <div className="flex justify-between gap-6 pt-20">
-        <Card isFooterBlurred className="border-none" radius="lg">
+        <Card
+          isFooterBlurred
+          className="border-none"
+          radius="lg"
+          as={Link}
+          href="/user?role=admin"
+        >
           <Image
             alt="Woman listing to music"
             className="object-cover"
@@ -33,7 +38,13 @@ export default function SignInPage() {
             </Button>
           </CardFooter>
         </Card>
-        <Card isFooterBlurred className="border-none" radius="lg">
+        <Card
+          isFooterBlurred
+          className="border-none"
+          radius="lg"
+          as={Link}
+          href="/user?role=physician"
+        >
           <Image
             alt="Woman listing to music"
             className="object-cover"
