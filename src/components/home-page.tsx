@@ -37,7 +37,11 @@ interface Task {
   dueDate?: string;
 }
 
-export const HomePage: React.FC = () => {
+interface HomePageProps {
+  onNavigate?: (tab: string) => void;
+}
+
+export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const { role, getPendingTasksCount, getCompletedTasksCount } = useRole();
   const [tasks, setTasks] = React.useState<Task[]>([...mockOnboardingTasks]);
   const [selectedTask, setSelectedTask] = React.useState<Task | null>(null);
@@ -396,15 +400,21 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
               
-              <div className="border border-default-200 rounded-medium p-4 hover:border-primary/50 transition-colors cursor-pointer">
-                <div className="flex items-center gap-3">
-                  <div className="bg-primary/10 rounded-full p-2">
-                    <Icon icon="lucide:map" className="h-5 w-5 text-primary" />
+              <div 
+                className="border border-default-200 rounded-medium p-4 hover:border-primary/50 hover:bg-primary/5 transition-colors cursor-pointer"
+                onClick={() => onNavigate?.('floormap')}
+              >
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="bg-primary/10 rounded-full p-2">
+                      <Icon icon="lucide:map" className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <h4 className="font-medium text-foreground">Hospital Floor Maps</h4>
+                      <p className="text-xs text-default-500 mt-1">Interactive • 5 floors</p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-medium text-foreground">Hospital Floor Maps</h4>
-                    <p className="text-xs text-default-500 mt-1">Interactive • 5 floors</p>
-                  </div>
+                  <Icon icon="lucide:arrow-right" className="h-4 w-4 text-default-400" />
                 </div>
               </div>
               

@@ -18,6 +18,8 @@ import { useData } from "./contexts/DataContext";
 import { useRole } from "./contexts/RoleContext";
 import { getRAGService } from "./utils/rag-service";
 import { useDisclosure, Button, Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from "@heroui/react";
+import { HospitalFAQ } from "./components/frequentlyaskedquestions";
+import { HospitalFloorMap } from "./components/hospitalfloormap";
 
 export default function App() {
   const { searchInDocuments, uploadedDocuments } = useData();
@@ -185,14 +187,14 @@ export default function App() {
           className="mb-6"
         >
           <Tab key="home" title={
-            <div className="flex items-center gap-2">
-              <Icon icon="lucide:home" />
-              <span>Home</span>
-            </div>
-          }>
-            <HomePage />
-          </Tab>
-          
+              <div className="flex items-center gap-2">
+                <Icon icon="lucide:home" />
+                <span>Home</span>
+              </div>
+            }>
+              <HomePage onNavigate={(tab) => setActiveTab(tab)} />
+            </Tab>
+                      
           <Tab key="search" title={
             <div className="flex items-center gap-2">
               <Icon icon="lucide:search" />
@@ -306,6 +308,23 @@ export default function App() {
           }>
             <DataManagement />
           </Tab>
+
+          <Tab key="faq" title={
+            <div className="flex items-center gap-2">
+              <Icon icon="lucide:help-circle" />
+              <span>FAQ</span>
+            </div>
+          }>
+            <HospitalFAQ />
+          </Tab>
+              <Tab key="floormap" title={
+                  <div className="flex items-center gap-2">
+                    <Icon icon="lucide:map" />
+                    <span>Floor Map</span>
+                  </div>
+                }>
+                  <HospitalFloorMap />
+                </Tab>
         </Tabs>
       </main>
 
