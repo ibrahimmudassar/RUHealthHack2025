@@ -157,11 +157,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         className="text-center mb-8"
       >
         <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Doctor Onboarding Dashboard
+          Physician Onboarding Dashboard
         </h2>
-        <p className="text-default-600 max-w-2xl mx-auto">
-          Track your onboarding progress, complete required tasks, and get up to speed with hospital protocols.
-        </p>
       </motion.div>
       
       <motion.div

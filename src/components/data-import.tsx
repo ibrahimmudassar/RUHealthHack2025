@@ -20,7 +20,7 @@ import {
 import { Icon } from '@iconify/react';
 import { motion } from 'framer-motion';
 import { extractDocxContent } from '../utils/document-processor';
-import { performOCROnImages, combineTextAndOCR } from '../utils/ocr-processor';
+// import { performOCROnImages, combineTextAndOCR } from '../utils/ocr-processor';
 import { parseDocumentText, ParsedData } from '../utils/data-parser';
 import { useData } from '../contexts/DataContext';
 import { useRole } from '../contexts/RoleContext';
@@ -62,43 +62,43 @@ export const DataImport: React.FC = () => {
     e.preventDefault();
   };
   
-  const processDocxFile = async (file: File): Promise<ParsedData> => {
-    try {
-      // Step 1: Extract text and images from Word document
-      setProcessingStatus("Extracting document content...");
-      setUploadProgress(10);
-      const extractedContent = await extractDocxContent(file);
+  // const processDocxFile = async (file: File): Promise<ParsedData> => {
+  //   try {
+  //     // Step 1: Extract text and images from Word document
+  //     setProcessingStatus("Extracting document content...");
+  //     setUploadProgress(10);
+  //     const extractedContent = await extractDocxContent(file);
       
-      // Step 2: Perform OCR on images
-      setProcessingStatus("Processing images with OCR...");
-      setUploadProgress(30);
-      const ocrResults = await performOCROnImages(
-        extractedContent.images,
-        (current, total) => {
-          const progress = 30 + (current / total) * 40;
-          setUploadProgress(Math.round(progress));
-        }
-      );
+  //     // Step 2: Perform OCR on images
+  //     setProcessingStatus("Processing images with OCR...");
+  //     setUploadProgress(30);
+  //     const ocrResults = await performOCROnImages(
+  //       extractedContent.images,
+  //       (current, total) => {
+  //         const progress = 30 + (current / total) * 40;
+  //         setUploadProgress(Math.round(progress));
+  //       }
+  //     );
       
-      // Step 3: Combine text and OCR results
-      setProcessingStatus("Combining text and OCR results...");
-      setUploadProgress(70);
-      const fullText = combineTextAndOCR(extractedContent.text, ocrResults);
+  //     // Step 3: Combine text and OCR results
+  //     setProcessingStatus("Combining text and OCR results...");
+  //     setUploadProgress(70);
+  //     const fullText = combineTextAndOCR(extractedContent.text, ocrResults);
       
-      // Step 4: Parse and structure the data
-      setProcessingStatus("Parsing and structuring data...");
-      setUploadProgress(85);
-      const parsedData = parseDocumentText(fullText, extractedContent.html);
+  //     // Step 4: Parse and structure the data
+  //     setProcessingStatus("Parsing and structuring data...");
+  //     setUploadProgress(85);
+  //     const parsedData = parseDocumentText(fullText, extractedContent.html);
       
-      setUploadProgress(100);
-      setProcessingStatus("Processing complete!");
+  //     setUploadProgress(100);
+  //     setProcessingStatus("Processing complete!");
       
-      return parsedData;
-    } catch (error) {
-      console.error('Error processing document:', error);
-      throw error;
-    }
-  };
+  //     return parsedData;
+  //   } catch (error) {
+  //     console.error('Error processing document:', error);
+  //     throw error;
+  //   }
+  // };
   
   const simulateUpload = () => {
     setIsUploading(true);
@@ -147,7 +147,7 @@ export const DataImport: React.FC = () => {
         setProcessingStatus("Starting document processing...");
         
         try {
-          const parsedData = await processDocxFile(selectedFile);
+          // const parsedData = await processDocxFile(selectedFile);
           setParsedData(parsedData);
           
           // Calculate total records
