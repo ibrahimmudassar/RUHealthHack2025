@@ -3,9 +3,12 @@
 import type { ThemeProviderProps } from "next-themes";
 
 import * as React from "react";
-import { HeroUIProvider } from "@heroui/system";
+import { HeroUIProvider, ToastProvider } from "@heroui/react";
 import { useRouter } from "next/navigation";
 import { ThemeProvider as NextThemesProvider } from "next-themes";
+import { DataProvider } from "../contexts/DataContext";
+import { RoleProvider } from "../contexts/RoleContext";
+import { TaskProvider } from "../contexts/TaskContext";
 
 export interface ProvidersProps {
   children: React.ReactNode;
@@ -25,7 +28,14 @@ export function Providers({ children, themeProps }: ProvidersProps) {
 
   return (
     <HeroUIProvider navigate={router.push}>
-      <NextThemesProvider {...themeProps}>{children}</NextThemesProvider>
+      <NextThemesProvider {...themeProps}>
+        <ToastProvider />
+        <RoleProvider>
+          <TaskProvider>
+            <DataProvider>{children}</DataProvider>
+          </TaskProvider>
+        </RoleProvider>
+      </NextThemesProvider>
     </HeroUIProvider>
   );
 }

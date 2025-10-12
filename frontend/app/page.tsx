@@ -1,43 +1,30 @@
-import { Link } from "@heroui/link";
-import { Snippet } from "@heroui/snippet";
-import { Code } from "@heroui/code";
-import { Button } from "@heroui/button";
+"use client";
 
-import { button as buttonStyles } from "@heroui/theme";
+import { Navbar } from "@/components/navbar";
+import { Button } from "@heroui/react";
+import { useRouter } from "next/navigation";
 
-import { siteConfig } from "@/config/site";
-import { title, subtitle } from "@/components/primitives";
-import { instrument } from "@/config/fonts";
-
-import { FlipWords } from "@/components/flip-words";
-
-import { GithubIcon } from "@/components/icons";
-import clsx from "clsx";
-
-export default function Home() {
-  const words = ["Administrators", "Physicians"];
+export default function LandingPage() {
+  const router = useRouter();
 
   return (
-    <section className="flex flex-col items-center justify-center gap-4 py-8 md:py-10">
-      <div className="flex justify-center items-center px-4">
-        <div
-          className={clsx(
-            "text-2xl lg:text-8xl mx-auto font-normal text-neutral-600 dark:text-neutral-400 pt-16"
-          )}
+    <>
+      <Navbar />
+      <div className="flex flex-col items-center justify-center min-h-[80vh] px-4">
+        <h1 className="text-4xl md:text-6xl font-bold text-center mb-6">
+          ConsultAI
+        </h1>
+        <p className="text-lg md:text-xl text-default-600 max-w-3xl mb-8">
+          An AI-powered hospital onboarding and knowledge management system.
+        </p>
+        <Button
+          size="lg"
+          color="primary"
+          onPress={() => router.push('/sign_in')}
         >
-          AI-powered Onboarding
-          <div className="flex justify-center">
-            for
-            <FlipWords words={words} />
-          </div>
-        </div>
-      </div>
-
-      <div className="mt-8">
-        <Button size="lg" variant="shadow" color="primary">
-          Get a quote
+          Get Started
         </Button>
       </div>
-    </section>
+    </>
   );
 }
