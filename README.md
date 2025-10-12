@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="consultailogo.png" alt="ConsultAI Logo" width="250"/>
+  <img src="consultailogo.png" alt="ConsultAI Logo" width="750"/>
 </p>
 
 # 🏥 ConsultAI
