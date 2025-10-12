@@ -139,15 +139,13 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   }, [cmeDeadlines]);
 
-  // Save physician modes when they change
+  // Save physician modes when they change (including empty state for deletions)
   useEffect(() => {
     const obj: Record<string, PhysicianMode> = {};
     physicianModes.forEach((value, key) => {
       obj[key] = value;
     });
-    if (Object.keys(obj).length > 0) {
-      localStorage.setItem(PHYSICIAN_MODES_STORAGE_KEY, JSON.stringify(obj));
-    }
+    localStorage.setItem(PHYSICIAN_MODES_STORAGE_KEY, JSON.stringify(obj));
   }, [physicianModes]);
 
   // Check if current physician should switch to CME mode
@@ -289,10 +287,19 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   const revertPhysicianToOnboarding = (physicianId: string) => {
-    // Remove the physician from CME mode
+    // Remove the physician from CME mode and immediately save to localStorage
     setPhysicianModes(prev => {
       const newMap = new Map(prev);
       newMap.delete(physicianId);
+      
+      // Immediately save to localStorage
+      const obj: Record<string, PhysicianMode> = {};
+      newMap.forEach((value, key) => {
+        obj[key] = value;
+      });
+      // Save even if empty to ensure the deletion is persisted
+      localStorage.setItem(PHYSICIAN_MODES_STORAGE_KEY, JSON.stringify(obj));
+      
       return newMap;
     });
     
@@ -312,7 +319,7 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     });
     setPhysicians(updatedPhysicians);
     
-    // If it's the current physician, update their state and mode
+    // If it's the current physician, update their state and mode immediately
     if (currentPhysician && currentPhysician.id === physicianId) {
       const updatedCurrentPhysician = {
         ...currentPhysician,
