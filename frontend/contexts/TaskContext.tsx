@@ -45,7 +45,7 @@ const CME_DEADLINES_STORAGE_KEY = 'hospital-kb-cme-deadlines';
 const CURRENT_USER_ID = 'phys-current-user';
 
 export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [tasks, setTasks] = useState<Task[]>([...mockOnboardingTasks as any]);
+  const [tasks, setTasks] = useState<Task[]>(mockOnboardingTasks.map(t => ({ ...t })));
   const [physicians, setPhysicians] = useState<Physician[]>([]);
   const [currentPhysician, setCurrentPhysician] = useState<Physician | null>(null);
   const [physicianModes, setPhysicianModes] = useState<Map<string, PhysicianMode>>(new Map());
@@ -102,7 +102,7 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           department: "Your Department",
           email: "you@hospital.com",
           startDate: new Date().toISOString().split('T')[0],
-          taskProgress: (mockOnboardingTasks as any[]).map(task => ({
+          taskProgress: tasks.map(task => ({
             taskId: task.id,
             isCompleted: false,
           }))
@@ -289,14 +289,40 @@ export const TaskProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   const revertPhysicianToOnboarding = (physicianId: string) => {
+    // Remove the physician from CME mode
     setPhysicianModes(prev => {
       const newMap = new Map(prev);
       newMap.delete(physicianId);
       return newMap;
     });
     
-    // If it's the current physician, update the mode immediately
+    // Clear all task completions for this physician
+    const updatedPhysicians = physicians.map(physician => {
+      if (physician.id === physicianId) {
+        return {
+          ...physician,
+          taskProgress: physician.taskProgress.map(tp => ({
+            ...tp,
+            isCompleted: false,
+            completedAt: undefined
+          }))
+        };
+      }
+      return physician;
+    });
+    setPhysicians(updatedPhysicians);
+    
+    // If it's the current physician, update their state and mode
     if (currentPhysician && currentPhysician.id === physicianId) {
+      const updatedCurrentPhysician = {
+        ...currentPhysician,
+        taskProgress: currentPhysician.taskProgress.map(tp => ({
+          ...tp,
+          isCompleted: false,
+          completedAt: undefined
+        }))
+      };
+      setCurrentPhysician(updatedCurrentPhysician);
       setCurrentPhysicianMode('onboarding');
     }
   };

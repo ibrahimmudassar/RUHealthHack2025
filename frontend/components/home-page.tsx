@@ -122,8 +122,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     onTaskModalOpenChange();
   };
   
-  const handleTaskClick = (task: Task) => {
-    setSelectedTask(task);
+  const handleTaskClick = (task: any) => {
+    const status = taskStatuses.get(task.id);
+    const taskWithStatus: Task = {
+      ...task,
+      isChecked: status?.isPending || false,
+      isApproved: status?.isCompleted || false,
+    };
+    setSelectedTask(taskWithStatus);
     onTaskModalOpen();
   };
   
@@ -143,11 +149,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   };
 
   const handleRevertToOnboarding = () => {
-    if (currentPhysician && confirm('Revert this physician back to onboarding tasks? This will hide their CME deadlines.')) {
+    if (currentPhysician && confirm('Revert this physician back to onboarding tasks? This will clear all task progress.')) {
       revertPhysicianToOnboarding(currentPhysician.id);
+      
+      // Clear all task statuses from RoleContext as well
+      tasks.forEach(task => {
+        const status = taskStatuses.get(task.id);
+        if (status) {
+          rejectTask(task.id); // Remove from RoleContext
+        }
+      });
+      
       addToast({
         title: 'Reverted to Onboarding',
-        description: 'Physician has been reverted back to onboarding mode.',
+        description: 'Physician has been reverted back to onboarding mode. All task progress cleared.',
         severity: 'success',
       });
     }

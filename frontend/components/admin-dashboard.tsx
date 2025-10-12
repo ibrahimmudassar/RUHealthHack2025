@@ -20,9 +20,11 @@ import { Icon } from '@iconify/react';
 import { motion } from 'framer-motion';
 import { getPhysicianProgress, Physician } from '../data/mock-physicians';
 import { useTaskContext } from '../contexts/TaskContext';
+import { useRole } from '../contexts/RoleContext';
 
 export const AdminDashboard: React.FC = () => {
   const { physicians, tasks, getPhysicianMode, revertPhysicianToOnboarding } = useTaskContext();
+  const { taskStatuses, rejectTask } = useRole();
   const [selectedPhysician, setSelectedPhysician] = React.useState<Physician | null>(null);
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
 
@@ -252,6 +254,15 @@ export const AdminDashboard: React.FC = () => {
                         startContent={<Icon icon="lucide:undo-2" />}
                         onPress={() => {
                           revertPhysicianToOnboarding(selectedPhysician.id);
+                          
+                          // Clear all task statuses from RoleContext as well
+                          tasks.forEach(task => {
+                            const status = taskStatuses.get(task.id);
+                            if (status) {
+                              rejectTask(task.id);
+                            }
+                          });
+                          
                           onClose();
                         }}
                       >
