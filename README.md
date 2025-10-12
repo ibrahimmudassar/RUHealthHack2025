@@ -85,3 +85,8 @@ To become the **AI backbone for clinical onboarding** — ensuring that every ho
 
 ---
 
+## Presentation
+
+https://www.youtube.com/watch?v=yNfPf9QUA1s
+
+--
